@@ -22,8 +22,9 @@ public class UnderTheSea {
 			arrayToSort[i] = (int) (Math.random() * 20);
 		}
 		System.out.println(Arrays.toString(arrayToSort));
-		Sort.quickSort(arrayToSort);
+		Sort.countingSort(arrayToSort, 1, 10);
+		Sort.countingSort(arrayToSort, 2, 10);
 		System.out.println(Arrays.toString(arrayToSort));
-
+		
 	}
 }

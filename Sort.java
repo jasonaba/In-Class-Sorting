@@ -142,4 +142,57 @@ public class Sort {
 		swap(arr, end, wait);//swaps the pivot with the one we are on
 		return wait;
 	}
+	
+	public static void hoarePartition(int[] arr) {
+		hPartitionHelp(arr, 0, arr.length-1);
+	}
+	
+	private static void hPartitionHelp(int[] arr, int start, int end) {
+		if(start<end) {//this means we can do this
+			int srunner = start;//runner beginning at start
+			int erunner = end;//runner beginning at end
+			
+			int randomSpot = (int)(Math.random()*(end-start+1))+start;//gets a random pivot in the split list
+			int pivot = arr[randomSpot];//you need to store the value because it will be affected
+			while(srunner < erunner) {
+				while(arr[srunner]<pivot) {
+					srunner++;
+				}
+				while(arr[erunner]>pivot) {
+					erunner--;
+				}
+				if(srunner<=erunner)
+					swap(arr,srunner++,erunner--);
+			}
+			hPartitionHelp(arr, start, erunner);
+			hPartitionHelp(arr, srunner, end);
+		}
+	}
+	
+	
+	public static void countingSort(int[] arr, int digit, int base) {
+		int[] counts = new int[base];
+		
+		for(int elem:arr) {
+			int d = (int) (elem/Math.pow(base, digit-1))%base;//to find the digit
+			counts[d]++;
+		}
+		//make cumulative array
+		for(int i = 1; i<counts.length; i++) {
+			counts[i] += counts[i-1];
+		}
+		
+		int[] aux = new int[arr.length];
+		
+		for(int i = arr.length-1; i>=0; i--) {
+			int d = (int) (arr[i]/Math.pow(base, digit-1))%base;//to find the digit
+			aux[--counts[d]] = arr[i];
+		}
+		
+		for(int i = 0; i<arr.length; i++) {
+			arr[i] = aux[i];
+		}
+	}
+	
+	
 }
